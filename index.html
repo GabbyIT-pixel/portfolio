@@ -46,7 +46,7 @@ a{color:inherit}h1,h2,h3,h4{font-family:var(--display);line-height:1.05;margin:0
 @media (max-width:980px){#menu{display:block}.nav ul{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 20px 14px}.nav ul.open{display:flex}.nav ul a{padding:12px 4px;font-size:17px;border-radius:8px}}
 </style>
 <header class="nav"><div class="wrap">
-  <a class="logo" href="#home"><i class="lg"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 2.5L57.5 17.2V46.8L32 61.5L6.5 46.8V17.2Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><path d="M32 8L52.8 20V44L32 56L11.2 44V20Z" fill="var(--paper)" fill-opacity=".07" stroke="var(--paper)" stroke-width="1.5" stroke-linejoin="round"/><g transform="translate(12.2 13.6) scale(.62)"><path d="M50 26A18 18 0 0 0 14 26V46A8 8 0 0 0 22 54H42A8 8 0 0 0 50 46V37H34" fill="none" stroke="var(--paper)" stroke-width="7.2" stroke-linejoin="round"/><circle cx="53.5" cy="8.5" r="3.3" fill="var(--paper)"/></g></svg></i>Gabriel Mugisha</a>
+  <a class="logo" href="#home"><i class="lg"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 2.5L57.5 17.2V46.8L32 61.5L6.5 46.8V17.2Z" fill="#0b0b0b" stroke="#0b0b0b" stroke-width="4" stroke-linejoin="round"/><path d="M32 8L52.8 20V44L32 56L11.2 44V20Z" fill="#ffffff" fill-opacity=".07" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/><g transform="translate(12.2 13.6) scale(.62)"><path d="M50 26A18 18 0 0 0 14 26V46A8 8 0 0 0 22 54H42A8 8 0 0 0 50 46V37H34" fill="none" stroke="#ffffff" stroke-width="7.2" stroke-linejoin="round"/><circle cx="53.5" cy="8.5" r="3.3" fill="#ffffff"/></g></svg></i>Gabriel Mugisha</a>
   <ul id="links"><li><a href="#home">Dashboard</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#work">Projects</a></li><li><a href="#services">Services</a></li><li><a href="#story">Journey</a></li><li><a href="#toolkit">Tech stack</a></li></ul>
   <div class="nav-r"><button class="tbtn" id="theme" type="button" aria-label="Switch light and dark theme">◐</button><button class="tbtn" id="menu" type="button" aria-label="Open menu" aria-expanded="false">☰</button><a class="pill" href="#book">Book a call</a></div>
 </div></header>
@@ -631,6 +631,7 @@ details.pj[open] .plus{transform:rotate(45deg);background:var(--sun);border-colo
 .chip4{display:inline-block;margin:2px 0 10px;font:600 12px var(--mono);letter-spacing:.03em;padding:5px 11px;border-radius:99px;background:var(--ink);color:var(--paper)}
 .yb{font:700 11px var(--mono);letter-spacing:.08em}
 @media(max-width:420px){#nav4 .np{min-width:120px;padding:0 8px}#nav4 button{width:40px;height:40px}}
+.logo i.lg svg path:first-child{stroke:#0b0b0b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo i.lg svg path:first-child{stroke:#fff;fill:#0b0b0b}}:root[data-theme="dark"] .logo i.lg svg path:first-child{stroke:#fff;fill:#0b0b0b}
 </style>
 <footer class="foot3"><div class="wrap">
   <div class="soc">
