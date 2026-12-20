@@ -631,7 +631,7 @@ details.pj[open] .plus{transform:rotate(45deg);background:var(--sun);border-colo
 .fbrand svg>path:first-child{stroke:#0b0b0b}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fbrand svg>path:first-child{stroke:#fff}}
 :root[data-theme="dark"] .fbrand svg>path:first-child{stroke:#fff}
-.fb p{margin:16px 0 20px;max-width:34ch;color:var(--muted);font-size:15px;line-height:1.55}
+.fb p{margin:16px 0 18px;max-width:34ch;color:var(--muted);font-size:15px;line-height:1.55}
 .fcta{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:99px;background:var(--brand);color:var(--on-brand)!important;font-weight:700;font-size:15px;transition:transform .2s}
 .fcta i{font-style:normal;transition:transform .2s}.fcta:hover{transform:translateY(-2px)}.fcta:hover i{transform:translateX(4px)}
 .fc h4{margin:0 0 16px;font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
@@ -649,6 +649,25 @@ details.pj[open] .plus{transform:rotate(45deg);background:var(--sun);border-colo
 .fsoc .s-li{--bc:#0A66C2}.fsoc .s-fbk{--bc:#1877F2}.fsoc .s-yt{--bc:#FF0000}.fsoc .s-ig{--bc:#E4405F}.fsoc .s-ig:hover{background:linear-gradient(45deg,#F58529,#DD2A7B 45%,#8134AF 75%,#515BD4);border-color:#DD2A7B}
 .fsoc .s-gh:hover,.fsoc .s-tt:hover{color:var(--paper)}.fsoc .s-gh:hover svg,.fsoc .s-tt:hover svg{color:var(--paper)}
 .fbar{margin-top:44px;padding:20px 0 26px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.fband{position:relative;overflow:hidden;margin:0 0 56px;padding:36px 40px;border-radius:30px;background:var(--brand);color:var(--on-brand);display:flex;align-items:center;justify-content:space-between;gap:26px 40px;flex-wrap:wrap}
+.fband::before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 5px,rgba(128,128,128,.10) 5px 6px)}
+.fband::after{content:'';position:absolute;inset:8px;border:1px solid rgba(128,128,128,.35);border-radius:23px;pointer-events:none}
+.fband>*{position:relative;z-index:1}
+.fopen{display:inline-flex;align-items:center;gap:9px;font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.fdot{width:9px;height:9px;border-radius:50%;background:#25D366;animation:fpulse 2s infinite}
+@keyframes fpulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 9px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+@media (prefers-reduced-motion:reduce){.fdot{animation:none}}
+.fband h3{margin:12px 0 8px;font:800 clamp(24px,3vw,34px)/1.1 var(--display);letter-spacing:-.03em;max-width:18ch}
+.fband p{margin:0;max-width:46ch;font-size:15.5px;line-height:1.55;opacity:.8}
+.fbtns{display:flex;flex-wrap:wrap;gap:12px}
+.fbtns a{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:99px;font-weight:700;font-size:15px;border:1.5px solid var(--on-brand);color:var(--on-brand)!important;transition:transform .2s,background .2s,color .2s}
+.fbtns a.p{background:var(--on-brand);color:var(--brand)!important}
+.fbtns a:hover{transform:translateY(-2px)}.fbtns a:not(.p):hover{background:var(--on-brand);color:var(--brand)!important}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.fchips span{padding:6px 12px;border:1.5px solid var(--line);border-radius:99px;font-size:13px;font-weight:600;background:var(--paper)}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.ftop{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)!important;padding:8px 14px;border:1.5px solid var(--line);border-radius:99px;transition:border-color .2s,transform .2s}.ftop:hover{border-color:var(--ink);transform:translateY(-2px)}
+@media(max-width:560px){.fband{padding:28px 22px;border-radius:24px}.fbtns a{padding:12px 18px}}
 .foot3 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fsoc .s-li{--bc:#4A9DF0}:root:not([data-theme="light"]) .fsoc .s-fbk{--bc:#4C94FF}}
 :root[data-theme="dark"] .fsoc .s-li{--bc:#4A9DF0}:root[data-theme="dark"] .fsoc .s-fbk{--bc:#4C94FF}
@@ -656,11 +675,17 @@ details.pj[open] .plus{transform:rotate(45deg);background:var(--sun);border-colo
 @media(max-width:560px){.foot3{padding-top:44px}.fgrid{grid-template-columns:1fr;gap:34px}}
 </style>
 <footer class="foot3"><div class="wrap">
+  <div class="fband">
+    <div><span class="fopen"><i class="fdot"></i>Open to opportunities</span>
+      <h3>Let's build something useful together.</h3>
+      <p>I am looking for internships, contract work and collaborations in software, AI and quality assurance. Book a call or send me a message.</p></div>
+    <div class="fbtns"><a class="p" href="#book">Book a call <span>→</span></a><a href="mailto:mugishagabriel2003@gmail.com">Email me</a><a href="https://wa.me/250780929063?text=Hello%20Gabriel%2C%20I%20found%20your%20portfolio." target="_blank" rel="noopener">WhatsApp</a></div>
+  </div>
   <div class="fgrid">
     <div class="fb">
       <a class="fbrand" href="#home" aria-label="Gabriel Mugisha, home"><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 2.5L57.5 17.2V46.8L32 61.5L6.5 46.8V17.2Z" fill="#0b0b0b" stroke="#0b0b0b" stroke-width="4" stroke-linejoin="round"/><path d="M32 8L52.8 20V44L32 56L11.2 44V20Z" fill="#ffffff" fill-opacity=".07" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/><g transform="translate(12.2 13.6) scale(.62)"><path d="M50 26A18 18 0 0 0 14 26V46A8 8 0 0 0 22 54H42A8 8 0 0 0 50 46V37H34" fill="none" stroke="#ffffff" stroke-width="7.2" stroke-linejoin="round"/><circle cx="53.5" cy="8.5" r="3.3" fill="#ffffff"/></g></svg><b>Gabriel Mugisha</b></a>
       <p>Software engineering student specializing in AI and machine learning, based in Kigali, Rwanda.</p>
-      <a class="fcta" href="#book">Book a call <i>→</i></a>
+      <div class="fchips"><span>AI &amp; machine learning</span><span>Software engineering</span><span>Web &amp; mobile</span><span>Cloud</span><span>Quality assurance</span></div>
     </div>
     <nav class="fc" aria-label="Explore"><h4>Explore</h4><div class="fl2"><a href="#about">About me</a><a href="#skills">My skills</a><a href="#work">Projects</a><a href="#services">Work with me</a><a href="#ai">AI &amp; research</a><a href="#story">My journey</a><a href="#toolkit">Tech stack</a><a href="#faq">Quick answers</a><a href="#impact">Beyond the code</a></div></nav>
     <div class="fc"><h4>Contact</h4>
@@ -671,7 +696,7 @@ details.pj[open] .plus{transform:rotate(45deg);background:var(--sun);border-colo
     </div>
     <div class="fc"><h4>Find me online</h4><div class="fsoc"><a class="s-li" href="https://www.linkedin.com/in/gabriel-mugisha-6678b1364/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.83v1.54h.06c.53-1 1.84-2.07 3.78-2.07 4.04 0 4.78 2.66 4.78 6.12V21h-4v-5.07c0-1.21-.02-2.77-1.69-2.77-1.69 0-1.95 1.32-1.95 2.68V21h-4V9.75Z"/></svg><span>LinkedIn</span></a><a class="s-gh" href="https://github.com/GabbyIT-pixel" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.86.09-.66.35-1.12.64-1.37-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.72 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg><span>GitHub</span></a><a class="s-ig" href="https://www.instagram.com/____gabby_______/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a class="s-fbk" href="https://www.facebook.com/Doctor.Gabby" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.6h2.55l.4-3h-2.95V8.5c0-.87.24-1.46 1.5-1.46h1.6V4.36c-.28-.04-1.22-.12-2.32-.12-2.3 0-3.88 1.4-3.88 3.97v2.19H7.8v3h2.6V21h3.1Z"/></svg><span>Facebook</span></a><a class="s-yt" href="https://www.youtube.com/@Gabby_2024" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.2 22 12 22 12s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span>YouTube</span></a><a class="s-tt" href="https://www.tiktok.com/@___gabby______" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.2v13.2a2.6 2.6 0 1 1-2.6-2.6c.27 0 .52.04.76.11V9.4a5.8 5.8 0 1 0 5.04 5.75V8.6a7.4 7.4 0 0 0 4.3 1.38V6.8A4.3 4.3 0 0 1 16.6 2Z"/></svg><span>TikTok</span></a></div></div>
   </div>
-  <div class="fbar"><span>Calls: Monday to Thursday 16:00 to 18:30, Friday 16:00 to 16:30 · Kigali time (CAT)</span></div>
+  <div class="fbar"><span>Calls: Monday to Thursday 16:00 to 18:30, Friday 16:00 to 16:30 · Kigali time (CAT)</span><a class="ftop" href="#home" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top <span aria-hidden="true">↑</span></a></div>
 </div></footer>
 
 <script>
