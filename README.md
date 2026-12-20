@@ -1,11 +1,14 @@
 # Gabriel Mugisha, portfolio
 
-Personal portfolio of Gabriel Mugisha, software engineering student (AI and machine learning) at African Leadership University, Kigali, Rwanda.
+Personal portfolio of Gabriel Mugisha, software engineering student (AI and machine learning) at African Leadership University, Kigali, Rwanda. Live at https://gabrielmugisha.tech
 
-- `index.html` is the whole site (single file, no build step).
-- `backend/booking-backend.gs` is the Google Apps Script for shared call bookings. After deploying it as a web app, paste its URL into `BOOKINGS_API` near the top of the script in `index.html`.
-- `logo-black.svg` and `logo-white.svg` are the logo files.
+## Files
+- `index.html` is the whole site (one file, no build step).
+- `assets/gabriel-mugisha.webp` is the portrait (cached for a year).
+- `sw.js` is a small service worker: after the first visit the site opens on slow or lost connections.
+- `vercel.json` holds the Vercel caching and security headers.
+- `backend/booking-backend.gs` is the Google Apps Script for shared call bookings. After deploying it as a web app, paste its URL into `BOOKINGS_API` near the top of the main script in `index.html`.
+- `logo-badge-*.svg|png` are the logo files.
 
-## Deploy on Vercel
-1. Import this repository in Vercel (framework preset: Other, no build command, output directory: the repository root).
-2. Add the domain `gabrielmugisha.tech` in the project's Domains settings and add the DNS records Vercel shows at your domain registrar.
+## Deploy
+Vercel redeploys automatically on every push to `main`. Framework preset: Other, no build command, output directory: the repository root.
