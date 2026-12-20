@@ -2,7 +2,7 @@
  * Booking service for gabrielmugisha.tech
  * Free, runs on Google Apps Script. It stores every booking in a Google Sheet,
  * refuses a second booking of the same time, creates a Google Calendar event
- * with the visitor as a guest, and emails you.
+ * with the visitor as a guest, emails you, and sends the visitor a confirmation.
  *
  * SETUP (about 5 minutes)
  * 1. Create a new Google Sheet. Name it "Portfolio bookings".
@@ -93,9 +93,19 @@ function doPost(e) {
         sendInvites: true
       });
     } catch (calErr) { /* the booking is saved even if the calendar step fails */ }
+    var kigaliDay = k.toISOString().slice(0, 10), kigaliWhen = kigaliDay + ' at ' + hm + ' (Kigali time, CAT)';
+    // 1. Email to you (reply goes straight to the visitor).
     MailApp.sendEmail(OWNER_EMAIL, 'New booking: ' + topic + ' with ' + name,
-      'When: ' + start.toISOString() + ' (UTC)\nKigali: ' + hm + ' CAT on ' + k.toISOString().slice(0, 10) +
-      '\nDuration: ' + minutes + ' min\nName: ' + name + '\nEmail: ' + email + '\nReason: ' + (msg || '(none given)'));
+      'When: ' + kigaliWhen + '\nUTC: ' + start.toISOString() +
+      '\nDuration: ' + minutes + ' min\nName: ' + name + '\nEmail: ' + email + '\nReason: ' + (msg || '(none given)'),
+      { replyTo: email, name: 'Portfolio bookings' });
+    // 2. Confirmation email to the visitor.
+    try {
+      MailApp.sendEmail(email, 'Your call with Gabriel Mugisha is booked',
+        'Hello ' + name + ',\n\nYour call is booked.\n\nTopic: ' + topic + '\nWhen: ' + kigaliWhen +
+        '\n\nA Google Calendar invitation has also been sent to this address. If you need to change the time, just reply to this email.\n\nThank you,\nGabriel Mugisha\nhttps://gabrielmugisha.tech',
+        { replyTo: OWNER_EMAIL, name: 'Gabriel Mugisha' });
+    } catch (mailErr) { /* the booking is saved even if this email fails */ }
     return json_({ ok: true });
   } catch (err) {
     return json_({ ok: false, error: 'server', message: 'Something went wrong. Please email ' + OWNER_EMAIL + '.' });

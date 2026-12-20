@@ -782,7 +782,7 @@ $('cp').addEventListener('click',function(){var b=this,d=function(m){b.textConte
   try{navigator.clipboard.writeText(window.__req||'').then(function(){d('Copied')},function(){d('Copy failed')})}catch(e){d('Copy failed')}});
 function showDone(i){$('formpart').hidden=true;$('done').hidden=false;$('prev').hidden=true;
   var pv=liveState==='preview';$('dt').textContent=pv?'One last step':"You're booked";
-  $('dp').textContent=pv?i.when+'. Please send the request by email so I receive it. I will confirm by reply.':i.when+'. A calendar invitation is on its way to '+S.email.trim()+'.';
+  $('dp').textContent=pv?i.when+'. Please send the request by email so I receive it. I will confirm by reply.':i.when+'. A confirmation email and a calendar invitation are on their way to '+S.email.trim()+'.';
   $('ea2').hidden=!pv;$('gm2').hidden=!pv;if(pv){$('ea2').href=$('ea').href;$('gm2').href=$('gm').href}
   $('gc').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Call with Gabriel Mugisha: '+TYPES[S.type][0])+'&dates='+icsd(i.a)+'/'+icsd(i.e)+'&details='+encodeURIComponent('Call with Gabriel Mugisha')+'&add='+EMAIL}
 function taken(){S.slot=null;$('err').textContent='Sorry, someone else just booked that time. Please choose another time.';all();$('err').textContent='Sorry, someone else just booked that time. Please choose another time.'}
