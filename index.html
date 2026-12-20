@@ -43,12 +43,13 @@ a{color:inherit}h1,h2,h3,h4{font-family:var(--display);line-height:1.05;margin:0
 .tbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:16px}
 .pill{background:var(--sun);color:var(--on-sun);text-decoration:none;font-weight:700;font-size:14px;padding:9px 16px;border-radius:99px}
 .pill,.logo{white-space:nowrap}#menu{display:none}
-@media (max-width:430px){#theme{display:none}.logo{font-size:17px}.pill{padding:9px 14px}}
-@media (max-width:370px){.nav .wrap{gap:8px}.logo{font-size:15px;gap:7px}.logo i,.logo i.lg{width:28px;height:28px}.nav-r{gap:6px}.pill{font-size:13px;padding:8px 11px}#menu{padding:6px 9px}}
+@media (max-width:430px){.logo{font-size:17px}.pill{padding:9px 14px}.tbtn{width:36px;height:36px}.nav-r{gap:7px}}
+@media (max-width:415px){.logo .sn{display:none}}
+@media (max-width:370px){.nav .wrap{gap:8px}.logo{font-size:15px;gap:7px}.logo i,.logo i.lg{width:28px;height:28px}.nav-r{gap:6px}.pill{font-size:13px;padding:8px 11px}#menu{padding:6px 9px}.tbtn{width:34px;height:34px}}
 @media (max-width:980px){#menu{display:block}.nav ul{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 20px 14px}.nav ul.open{display:flex}.nav ul a{padding:12px 4px;font-size:17px;border-radius:8px}}
 </style>
 <header class="nav"><div class="wrap">
-  <a class="logo" href="#home"><i class="lg"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 2.5L57.5 17.2V46.8L32 61.5L6.5 46.8V17.2Z" fill="#0b0b0b" stroke="#0b0b0b" stroke-width="4" stroke-linejoin="round"/><path d="M32 8L52.8 20V44L32 56L11.2 44V20Z" fill="#ffffff" fill-opacity=".07" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/><g transform="translate(12.2 13.6) scale(.62)"><path d="M50 26A18 18 0 0 0 14 26V46A8 8 0 0 0 22 54H42A8 8 0 0 0 50 46V37H34" fill="none" stroke="#ffffff" stroke-width="7.2" stroke-linejoin="round"/><circle cx="53.5" cy="8.5" r="3.3" fill="#ffffff"/></g></svg></i>Gabriel Mugisha</a>
+  <a class="logo" href="#home"><i class="lg"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 2.5L57.5 17.2V46.8L32 61.5L6.5 46.8V17.2Z" fill="#0b0b0b" stroke="#0b0b0b" stroke-width="4" stroke-linejoin="round"/><path d="M32 8L52.8 20V44L32 56L11.2 44V20Z" fill="#ffffff" fill-opacity=".07" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/><g transform="translate(12.2 13.6) scale(.62)"><path d="M50 26A18 18 0 0 0 14 26V46A8 8 0 0 0 22 54H42A8 8 0 0 0 50 46V37H34" fill="none" stroke="#ffffff" stroke-width="7.2" stroke-linejoin="round"/><circle cx="53.5" cy="8.5" r="3.3" fill="#ffffff"/></g></svg></i>Gabriel<span class="sn"> Mugisha</span></a>
   <ul id="links"><li><a href="#home">Dashboard</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#work">Projects</a></li><li><a href="#services">Services</a></li><li><a href="#story">Journey</a></li><li><a href="#toolkit">Tech stack</a></li></ul>
   <div class="nav-r"><button class="tbtn" id="theme" type="button" aria-label="Switch light and dark theme">◐</button><button class="tbtn" id="menu" type="button" aria-label="Open menu" aria-expanded="false">☰</button><a class="pill" href="#book">Book a call</a></div>
 </div></header>
