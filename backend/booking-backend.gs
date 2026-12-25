@@ -161,8 +161,8 @@ function esc_(s) {
 function mailHtml_(o) {
   var F = 'font-family:Arial,Helvetica,sans-serif;';
   var btn = function (href, label, dark) {
-    return '<a href="' + esc_(href) + '" style="display:inline-block;padding:15px 30px;border-radius:12px;font-weight:700;font-size:17px;text-decoration:none;' + F +
-      (dark ? 'background:#0A0A0A;color:#ffffff;' : 'background:#ffffff;color:#0A0A0A;border:2px solid #0A0A0A;') + '">' + label + '</a>';
+    return '<a href="' + esc_(href) + '" style="display:inline-block;padding:14px 34px;border-radius:26px;font-weight:700;font-size:17px;text-decoration:none;' + F +
+      (dark ? 'background:#1A73E8;color:#ffffff;' : 'background:#ffffff;color:#1A73E8;border:1px solid #DADCE0;') + '">' + label + '</a>';
   };
   var rows = '';
   (o.rows || []).forEach(function (r) {
@@ -171,11 +171,11 @@ function mailHtml_(o) {
   });
   var join = '';
   if (o.meet) {
-    join = '<div style="text-align:center;padding:26px 0 8px;">' + btn(o.meet, 'Join Google Meet', true) + '</div>' +
+    join = '<div style="text-align:center;padding:26px 0 8px;">' + btn(o.meet, 'Join with Google Meet', true) + '</div>' +
       '<div style="text-align:center;color:#595959;font-size:13px;padding-bottom:20px;">On a phone, this button opens the Google Meet app.</div>' +
-      '<div style="background:#F5F5F5;border-radius:14px;padding:20px;text-align:center;">' +
+      '<div style="background:#F1F3F4;border-radius:14px;padding:20px;text-align:center;">' +
       '<div style="color:#595959;font-size:13px;letter-spacing:1px;text-transform:uppercase;padding-bottom:10px;">Meeting code</div>' +
-      '<div style="font-family:Consolas,Menlo,monospace;font-size:30px;font-weight:700;letter-spacing:2px;color:#0A0A0A;background:#ffffff;border:2px dashed #0A0A0A;border-radius:10px;padding:14px 10px;-webkit-user-select:all;user-select:all;">' + esc_(o.code) + '</div>' +
+      '<div style="font-family:Consolas,Menlo,monospace;font-size:30px;font-weight:700;letter-spacing:2px;color:#202124;background:#ffffff;border:2px dashed #1A73E8;border-radius:10px;padding:14px 10px;-webkit-user-select:all;user-select:all;">' + esc_(o.code) + '</div>' +
       '<div style="color:#595959;font-size:13px;padding-top:10px;">Press and hold the code to copy it. In the Meet app, tap <b>Join with a code</b> and paste it.</div>' +
       (o.phone ? '<div style="color:#0A0A0A;font-size:15px;padding-top:12px;">Or dial in: <b>' + esc_(o.phone) + '</b>' + (o.pin ? ' &nbsp;PIN <b>' + esc_(o.pin) + '#</b>' : '') + '</div>' : '') +
       '</div>';
@@ -187,11 +187,11 @@ function mailHtml_(o) {
     '<div style="font-size:13px;color:#595959;letter-spacing:1px;text-transform:uppercase;">gabrielmugisha.tech</div>' +
     '<div style="font-size:27px;font-weight:800;color:#0A0A0A;padding:6px 0 4px;">' + o.heading + '</div>' +
     '<div style="font-size:16px;color:#595959;padding-bottom:20px;">' + o.intro + '</div>' +
-    '<div style="background:#0A0A0A;border-radius:14px;padding:22px;text-align:center;">' +
-    '<div style="color:#ffffff;font-size:34px;font-weight:800;letter-spacing:3px;text-transform:uppercase;">' + esc_(o.day) + '</div>' +
-    '<div style="color:#E2E2E2;font-size:18px;padding-top:4px;">' + esc_(o.date) + '</div>' +
-    '<div style="color:#ffffff;font-size:30px;font-weight:700;padding-top:6px;">' + esc_(o.time) + '</div>' +
-    '<div style="color:#BDBDBD;font-size:13px;padding-top:4px;">Kigali time (CAT) &middot; ' + o.minutes + ' minutes</div></div>' +
+    '<div style="background:#E8F0FE;border-radius:14px;padding:22px;text-align:center;">' +
+    '<div style="color:#174EA6;font-size:34px;font-weight:800;letter-spacing:3px;text-transform:uppercase;">' + esc_(o.day) + '</div>' +
+    '<div style="color:#3C4043;font-size:18px;padding-top:4px;">' + esc_(o.date) + '</div>' +
+    '<div style="color:#202124;font-size:30px;font-weight:700;padding-top:6px;">' + esc_(o.time) + '</div>' +
+    '<div style="color:#5F6368;font-size:13px;padding-top:4px;">Kigali time (CAT) &middot; ' + o.minutes + ' minutes</div></div>' +
     join +
     '<table role="presentation" width="100%" style="border-collapse:collapse;margin-top:24px;">' + rows + '</table>' +
     (o.action ? '<div style="text-align:center;padding-top:22px;">' + btn(o.action.href, o.action.label, false) + '</div>' : '') +
