@@ -4,9 +4,9 @@
  * refuses a second booking of the same time, creates a Google Calendar event
  * with the visitor as a guest, emails you, and sends the visitor a confirmation.
  *
- * SETUP (about 5 minutes)
- * 1. Create a new Google Sheet. Name it "Portfolio bookings".
- * 2. In the sheet: Extensions > Apps Script. Delete the sample code and paste this file.
+ * SETUP (about 3 minutes)
+ * 1. Go to script.google.com, create a new project and paste this file. The first run creates the
+ *    "Portfolio bookings" spreadsheet in your Drive by itself.
  * 3. Click Deploy > New deployment > type "Web app".
  *      Execute as: Me
  *      Who has access: Anyone
@@ -28,10 +28,17 @@ function slotsFor(dow) { // 0 = Sunday ... 6 = Saturday
 }
 
 function sheet_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var props = PropertiesService.getScriptProperties();
+  var id = props.getProperty('SHEET_ID'), ss = null;
+  if (id) { try { ss = SpreadsheetApp.openById(id); } catch (err) { ss = null; } }
+  if (!ss) { // first run: create the "Portfolio bookings" spreadsheet in your Drive
+    ss = SpreadsheetApp.create('Portfolio bookings');
+    props.setProperty('SHEET_ID', ss.getId());
+  }
   var sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) {
-    sh = ss.insertSheet(SHEET_NAME);
+    sh = ss.getSheets()[0];
+    sh.setName(SHEET_NAME);
     sh.appendRow(['Start (UTC ISO)', 'Topic', 'Minutes', 'Name', 'Email', 'Reason', 'Visitor time zone', 'Created']);
     sh.setFrozenRows(1);
   }
