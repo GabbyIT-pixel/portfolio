@@ -22,6 +22,7 @@ var LEAD_MS = 12 * 3600 * 1000; // same 12-hour notice as the page
 
 // Same weekly availability as the page (Kigali time, 24h clock).
 function slotsFor(dow) { // 0 = Sunday ... 6 = Saturday
+  if (dow === 0) { var a = []; for (var h = 14; h <= 20; h++) { a.push((h < 10 ? '0' : '') + h + ':00'); a.push((h < 10 ? '0' : '') + h + ':30'); } return a; } // Sunday 14:00-20:30
   if (dow >= 1 && dow <= 4) return ['16:00', '16:30', '17:00', '17:30', '18:00', '18:30'];
   if (dow === 5) return ['16:00', '16:30']; // Friday ends 17:00; no calls Friday 17:00 to Saturday 18:00
   return [];
