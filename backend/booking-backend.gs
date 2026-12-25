@@ -94,23 +94,36 @@ function doPost(e) {
     SpreadsheetApp.flush();
 
     var end = new Date(start.getTime() + minutes * 60000);
+    var meet = '';
+    var evTitle = topic + ' with ' + name;
+    var evDesc = 'Booked through gabrielmugisha.tech\n\nReason: ' + (msg || '(none given)') + '\nEmail: ' + email;
     try {
-      CalendarApp.getDefaultCalendar().createEvent(topic + ' with ' + name, start, end, {
-        description: 'Booked through gabrielmugisha.tech\n\nReason: ' + (msg || '(none given)') + '\nEmail: ' + email,
-        guests: email,
-        sendInvites: true
-      });
-    } catch (calErr) { /* the booking is saved even if the calendar step fails */ }
-    var kigaliDay = k.toISOString().slice(0, 10), kigaliWhen = kigaliDay + ' at ' + hm + ' (Kigali time, CAT)';
+      // Calendar advanced service: creates the event with a Google Meet link and invites the visitor.
+      var ev = Calendar.Events.insert({
+        summary: evTitle, description: evDesc,
+        start: { dateTime: start.toISOString() }, end: { dateTime: end.toISOString() },
+        attendees: [{ email: email, displayName: name }],
+        conferenceData: { createRequest: { requestId: Utilities.getUuid(), conferenceSolutionKey: { type: 'hangoutsMeet' } } }
+      }, 'primary', { conferenceDataVersion: 1, sendUpdates: 'all' });
+      meet = ev.hangoutLink || '';
+    } catch (calErr) {
+      try { // fallback without a Meet link
+        CalendarApp.getDefaultCalendar().createEvent(evTitle, start, end, { description: evDesc, guests: email, sendInvites: true });
+      } catch (calErr2) { /* the booking is saved even if the calendar step fails */ }
+    }
+    var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var kigaliWhen = DAYS[k.getUTCDay()] + ' ' + k.getUTCDate() + ' ' + MONTHS[k.getUTCMonth()] + ' ' + k.getUTCFullYear() + ' at ' + hm + ' (Kigali time, CAT)';
+    var meetLine = meet ? ('Meeting link: ' + meet) : 'Meeting link: (none was created, please reply to arrange one)';
     // 1. Email to you (reply goes straight to the visitor).
-    MailApp.sendEmail(OWNER_EMAIL, 'New booking: ' + topic + ' with ' + name,
-      'When: ' + kigaliWhen + '\nUTC: ' + start.toISOString() +
+    MailApp.sendEmail(OWNER_EMAIL, 'New booking: ' + DAYS[k.getUTCDay()] + ' ' + hm + ' - ' + topic + ' with ' + name,
+      'When: ' + kigaliWhen + '\n' + meetLine + '\nUTC: ' + start.toISOString() +
       '\nDuration: ' + minutes + ' min\nName: ' + name + '\nEmail: ' + email + '\nReason: ' + (msg || '(none given)'),
       { replyTo: email, name: 'Portfolio bookings' });
     // 2. Confirmation email to the visitor.
     try {
       MailApp.sendEmail(email, 'Your call with Gabriel Mugisha is booked',
-        'Hello ' + name + ',\n\nYour call is booked.\n\nTopic: ' + topic + '\nWhen: ' + kigaliWhen +
+        'Hello ' + name + ',\n\nYour call is booked.\n\nTopic: ' + topic + '\nWhen: ' + kigaliWhen + '\n' + meetLine +
         '\n\nA Google Calendar invitation has also been sent to this address. If you need to change the time, just reply to this email.\n\nThank you,\nGabriel Mugisha\nhttps://gabrielmugisha.tech',
         { replyTo: OWNER_EMAIL, name: 'Gabriel Mugisha' });
     } catch (mailErr) { /* the booking is saved even if this email fails */ }
